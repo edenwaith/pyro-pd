@@ -1,0 +1,55 @@
+-- function drawRectArc(mode, x, y, width, height, startCorner, endCorner, segments)
+  -- -- Center of the rectangle
+  -- local centerX = x + width / 2
+  -- local centerY = y + height / 2
+-- 
+  -- -- Radii of the ellipse
+  -- local radiusX = width / 2
+  -- local radiusY = height / 2
+-- 
+  -- -- Define the four corners relative to the center
+  -- local corners = {
+  --   -- Top-left
+  --   [-radiusX, -radiusY],
+  --   -- Top-right
+  --   [radiusX, -radiusY],
+  --   -- Bottom-right
+  --   [radiusX, radiusY],
+  --   -- Bottom-left
+  --   [-radiusX, radiusY]
+  -- }
+-- 
+  -- -- Get the corner coordinates based on the string name
+  -- local function getCornerCoords(cornerName)
+  --   if cornerName == "topleft" then return corners[1]
+  --   elseif cornerName == "topright" then return corners[2]
+  --   elseif cornerName == "bottomright" then return corners[3]
+  --   elseif cornerName == "bottomleft" then return corners[4]
+  --   else error("Invalid corner name: " .. cornerName)
+  --   end
+  -- end
+-- 
+  -- -- Get the coordinates for the start and end corners
+  -- local startCoords = getCornerCoords(startCorner)
+  -- local endCoords = getCornerCoords(endCorner)
+-- 
+  -- -- Calculate the start and end angles in radians
+  -- local startAngle = math.atan2(startCoords[2], startCoords[1])
+  -- local endAngle = math.atan2(endCoords[2], endCoords[1])
+-- 
+  -- -- Draw the elliptical arc
+  -- love.graphics.arc(mode, centerX, centerY, radiusX, radiusY, startAngle, endAngle, segments)
+-- end
+-- 
+-- function love.draw()
+  -- -- Draw an arc from the top-left to the bottom-right corner
+  -- drawRectArc("line", 100, 100, 200, 150, "topleft", "bottomright", 50)
+-- 
+  -- -- Draw a different arc from the top-right to the bottom-left corner
+  -- drawRectArc("line", 400, 100, 150, 200, "topright", "bottomleft", 50)
+-- 
+  -- -- Draw a filled arc from the top-left to the bottom-right
+  -- love.graphics.setColor(1, 0, 0, 0.5) -- Semi-transparent red
+  -- drawRectArc("fill", 100, 400, 200, 150, "topleft", "bottomright", 50)
+  -- love.graphics.setColor(1, 1, 1, 1) -- Reset color
+-- end
