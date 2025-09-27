@@ -1,3 +1,4 @@
+-- Experimental Lua code to calculate the center of a circle
 -- Function to find the center of a circle given two points on its edge
 -- This function assumes the two points are not the same point
 -- and that there exists a unique circle passing through both points

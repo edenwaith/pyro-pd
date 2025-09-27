@@ -2,6 +2,8 @@
 -- these are based on de Casteljau's algorithm
 -- this site has a nice interactive demo to compare both types of curve: https://pomax.github.io/bezierinfo/#flattening
 
+-- Original code source: https://gist.github.com/jaames/5de95dd62d4522b86b8409f095b3925f
+
 -- draws a curve starting at x1,y1, ending at x3,y3, with x2,y2 being a control point that "pulls" the curve towards it
 -- steps is the number of line segments to use, lower is better for performance, higher makes your curve look smoother
 -- the playdate is kinda slow, so it's recommended to find a relatively low step number that looks passable enough!
@@ -20,7 +22,7 @@ function drawQuadraticBezier(x1, y1, x2, y2, x3, y3, steps)
   end
 end
 
--- TODO: Create a method which will create an array of lineSegments and return it, instead of drawing it 
+-- Create an array of lineSegments and return it, instead of drawing it 
 function buildQuadraticBezier(x1, y1, x2, y2, x3, y3, steps)
   steps = steps or 8
   local lineSegments = {}
@@ -31,8 +33,6 @@ function buildQuadraticBezier(x1, y1, x2, y2, x3, y3, steps)
   for t = d, 1, d do
 	x = (1 - t) ^ 2 * x1 + 2 * (1 - t) * t * x2 + t ^ 2 * x3
 	y = (1 - t) ^ 2 * y1 + 2 * (1 - t) * t * y2 + t ^ 2 * y3
-	-- playdate.graphics.drawLine(prevX, prevY, x, y)
-	-- geo.lineSegment.new(170, 10, 300, 50)
 	local lineSegment = playdate.geometry.lineSegment.new(prevX, prevY, x, y)
 	table.insert(lineSegments, lineSegment)
 	prevX = x

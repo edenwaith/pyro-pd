@@ -1,3 +1,5 @@
+-- More experimental code.  Commented out so it isn't compiled
+
 -- function drawRectArc(mode, x, y, width, height, startCorner, endCorner, segments)
   -- -- Center of the rectangle
   -- local centerX = x + width / 2
@@ -52,4 +54,28 @@
   -- love.graphics.setColor(1, 0, 0, 0.5) -- Semi-transparent red
   -- drawRectArc("fill", 100, 400, 200, 150, "topleft", "bottomright", 50)
   -- love.graphics.setColor(1, 1, 1, 1) -- Reset color
+-- end
+
+
+-- function drawArcBetweenOppositeCorners(x, y, width, height)
+    -- local centerX = x + width / 2
+    -- local centerY = y + height / 2
+-- 
+    -- -- Top-left corner
+    -- local x1, y1 = x, y
+    -- -- Bottom-right corner
+    -- local x2, y2 = x + width, y + height
+-- 
+    -- -- Calculate angles from center to the corners
+    -- local angle1 = math.deg(math.atan2(y1 - centerY, x1 - centerX))
+    -- local angle2 = math.deg(math.atan2(y2 - centerY, x2 - centerX))
+-- 
+    -- -- Radius is half the diagonal
+    -- local radius = math.sqrt((width/2)^2 + (height/2)^2)
+-- 
+    -- -- Draw the arc
+    -- -- gfx.drawArc(centerX, centerY, radius, angle1, angle2)
+    -- 
+    -- -- Return the arc
+    -- return geo.arc.new(centerX, centerY, radius, angle1, angle2)
 -- end
